@@ -94,8 +94,8 @@
       '🧠 Wer weiß denn sowas? – Das Wissens-Spezial'
     ];
 
-    // Alle Fragen sauber nach echten Themenblöcken gruppiert (Weihnachten, München, Wer weiß denn sowas?)
-    const DEFAULT_QUESTIONS = [
+    // Vollständiger Fragenkatalog (28 Fragen)
+    const FULL_QUESTIONS = [
       // ==========================================
       // THEMENBLOCK 1: FESTLICHES WEIHNACHTS-SPEZIAL (Q1 - Q10)
       // ==========================================
@@ -209,6 +209,125 @@
         tolerance: 60,
         explanation: 'Rund 150 bis 165 Millionen Schoko-Weihnachtsmänner werden jährlich in Deutschland hergestellt!'
       },
+      {
+        id: 'q11',
+        category: '🎄 Festliches Weihnachts-Spezial',
+        categorySubtitle: 'Rentiere, Traditionen & weihnachtliches Wissen!',
+        type: 'mc',
+        text: 'Auf Weihnachtskarten ziehen Rentiere mit prächtigem Geweih den Schlitten. Welches Geschlecht haben diese Tiere biologisch gesehen höchstwahrscheinlich?',
+        timeLimit: 20,
+        options: [
+          'Ausgewachsene Männchen (Bullen)',
+          'Ausgewachsene Weibchen (Kühe)',
+          'Nur Männchen über 10 Jahre',
+          'Gar keines – Rentiere werfen ihr Geweih immer im Oktober ab'
+        ],
+        correctIndex: 1,
+        explanation: 'Männliche Rentiere werfen ihr Geweih nach der Brunftzeit im November oder Anfang Dezember ab. Weibliche Rentiere behalten ihr Geweih den ganzen Winter über bis ins Frühjahr (April/Mai), um Futterplätze im tiefen Schnee zu verteidigen. Rudolph müsste mit vollem Geweih an Heiligabend also eigentlich eine „Rudolphine“ (oder ein kastriertes Männchen) sein.'
+      },
+      {
+        id: 'q12',
+        category: '🎄 Festliches Weihnachts-Spezial',
+        categorySubtitle: 'Rentiere, Traditionen & weihnachtliches Wissen!',
+        type: 'mc',
+        text: 'Warum haben echte Rentiere im Winter oft eine auffällig rote Nase?',
+        timeLimit: 20,
+        options: [
+          'Sie leuchtet durch Biolumineszenz wie bei Glühwürmchen',
+          'Sie bekommen in der Arktis schnell Sonnenbrand',
+          'Ihre Nasenschleimhaut ist extrem stark durchblutet, um die Atemluft aufzuwärmen',
+          'Sie fressen rote arktische Beeren, die abfärben'
+        ],
+        correctIndex: 2,
+        explanation: 'Die extreme Durchblutung der Nase schützt das Riechorgan bei bis zu -40 °C vor Erfrierungen, wärmt die eisige Atemluft vor dem Erreichen der Lunge an und dient bei schwerer körperlicher Anstrengung als Kühlsystem, da Rentiere nicht schwitzen können.'
+      },
+      {
+        id: 'q13',
+        category: '🎄 Festliches Weihnachts-Spezial',
+        categorySubtitle: 'Rentiere, Traditionen & weihnachtliches Wissen!',
+        type: 'mc',
+        text: 'Welche Körperstelle von Rentieren ändert im Winter tatsächlich ihre Farbe?',
+        timeLimit: 20,
+        options: [
+          'Die Hufe (von grau zu schwarz)',
+          'Die Augen (von goldgelb zu tiefblau)',
+          'Die Zunge (von rosa zu lila)',
+          'Die Ohrenspitzen (von braun zu weiß)'
+        ],
+        correctIndex: 1,
+        explanation: 'Rentiere sind die einzigen bekannten Säugetiere, die ihre Augenfarbe saisonal wechseln. Durch die permanent geweiteten Pupillen in der dunklen Polarnacht steigt der Druck im Auge und drückt die reflektierende Gewebeschicht hinter der Netzhaut (Tapetum lucidum) enger zusammen – dadurch wechselt die Farbe von Sommer-Goldgelb zu Winter-Tiefblau.'
+      },
+      {
+        id: 'q14',
+        category: '🎄 Festliches Weihnachts-Spezial',
+        categorySubtitle: 'Rentiere, Traditionen & weihnachtliches Wissen!',
+        type: 'mc',
+        text: 'Wenn eine Rentierherde durch den Schnee läuft, hört man ein deutliches Klickgeräusch. Woher kommt dieses Geräusch?',
+        timeLimit: 20,
+        options: [
+          'Die Tiere klappern vor Kälte mit den Zähnen',
+          'Eine Sehne im Fußgelenk schnappt über einen Knochen',
+          'Die Hufe schlagen im Galopp aneinander',
+          'Eisstückchen brechen unter den Hufen'
+        ],
+        correctIndex: 1,
+        explanation: 'Bei jedem Schritt gleitet eine kräftige Sehne im Fuß über einen kleinen knöchernen Vorsprung (das Sesambein) und schnappt wie eine gezupfte Gitarrensaite zurück. Das Klicken hilft der Herde, in dichten Schneestürmen akustisch zusammenzubleiben – und verrät anhand der Tonhöhe, wie groß und schwer ein Tier ist.'
+      },
+      {
+        id: 'q15',
+        category: '🎄 Festliches Weihnachts-Spezial',
+        categorySubtitle: 'Rentiere, Traditionen & weihnachtliches Wissen!',
+        type: 'tf',
+        text: 'Wahr oder falsch: Rentiere sind die einzige Hirschart der Welt, bei der auch die Weibchen regelmäßig ein Geweih tragen.',
+        timeLimit: 15,
+        options: ['Wahr', 'Falsch'],
+        correctIndex: 0,
+        explanation: 'Bei allen anderen Hirscharten (wie Rothirsch, Reh oder Elch) tragen ausschließlich die Männchen ein Geweih. Nur bei Rentieren bzw. Karibus wachsen beiden Geschlechtern Geweihe – allerdings zu unterschiedlichen Jahreszeiten.'
+      },
+      {
+        id: 'q16',
+        category: '🎄 Festliches Weihnachts-Spezial',
+        categorySubtitle: 'Rentiere, Traditionen & weihnachtliches Wissen!',
+        type: 'tf',
+        text: 'Wahr oder falsch: Rentiere können ultraviolettes (UV) Licht sehen und erkennen dadurch weiße Eisbären und Polarwölfe als dunkle Schatten im Schnee.',
+        timeLimit: 15,
+        options: ['Wahr', 'Falsch'],
+        correctIndex: 0,
+        explanation: 'Schnee reflektiert UV-Licht sehr stark, während weißes Tierfell sowie ihre wichtigste Winternahrung (Rentierflechten) UV-Licht absorbieren. Was für das menschliche Auge im Schnee fast unsichtbar ist, hebt sich für Rentiere als dunkler Kontrast ab.'
+      },
+      {
+        id: 'q17',
+        category: '🎄 Festliches Weihnachts-Spezial',
+        categorySubtitle: 'Rentiere, Traditionen & weihnachtliches Wissen!',
+        type: 'tf',
+        text: 'Wahr oder falsch: Ausgewachsene Rentierbullen nutzen ihr Geweih an Heiligabend, um den Weg durch dichte Schneeverwehungen freizuräumen.',
+        timeLimit: 15,
+        options: ['Wahr', 'Falsch'],
+        correctIndex: 1,
+        explanation: 'Ausgewachsene Bullen sind an Heiligabend obenrum komplett kahl, da sie ihr Geweih bereits im Spätherbst verloren haben. Zudem nutzen Rentiere zum Freischaufeln von Schnee unter der Schneedecke vor allem ihre breiten, schaufelartigen Hufe.'
+      },
+      {
+        id: 'q18',
+        category: '🎄 Festliches Weihnachts-Spezial',
+        categorySubtitle: 'Rentiere, Traditionen & weihnachtliches Wissen!',
+        type: 'estimate',
+        text: 'Schätzfrage: Um wie viel Prozent höher ist die Dichte der feinen Blutgefäße (Kapillaren) in einer Rentiernase im Vergleich zur menschlichen Nase?',
+        timeLimit: 25,
+        correctNumber: 25,
+        tolerance: 10,
+        explanation: '25 %! Wissenschaftler haben die Nasenschleimhaut von Rentieren mit speziellen Mikroskopie-Kameras untersucht und diese um ein Viertel höhere Gefäßdichte nachgewiesen. Auf Wärmebildkameras leuchtet die Nase eines Rentiers nach Anstrengung deshalb tatsächlich knallrot.'
+      },
+      {
+        id: 'q19',
+        category: '🎄 Festliches Weihnachts-Spezial',
+        categorySubtitle: 'Rentiere, Traditionen & weihnachtliches Wissen!',
+        type: 'estimate',
+        text: 'Schätzfrage: Um das Wievielfache erhöht sich durch den Wechsel der Augenfarbe ins Tiefblaue die Lichtempfindlichkeit der Netzhaut im Winter?',
+        timeLimit: 25,
+        correctNumber: 1000,
+        tolerance: 350,
+        explanation: 'Bis zu 1.000-Fache! Während das goldgelbe Sommer-Auge grelles Sonnenlicht direkt wieder hinausreflektiert, streut das tiefblaue Winter-Auge das schwache Dämmerungs- und Sternenlicht innerhalb des Auges. Das Bild wird dadurch zwar etwas unschärfer, aber Bewegungen von Fressfeinden lassen sich in der Dunkelheit extrem gut erkennen.'
+      },
 
       // ==========================================
       // THEMENBLOCK 2: MÜNCHEN-SPEZIAL (GEMISCHTE FRAGETYPEN)
@@ -245,6 +364,61 @@
         options: ['Ein blauer Panther', 'Ein goldener Löwe', 'Ein weißer Schwan', 'Ein schwarzer Bär'],
         correctIndex: 1,
         explanation: 'Der Pfälzer Löwe (goldener Löwe mit roter Krone) steht auf dem großen Münchner Stadtwappen über dem Tor mit dem Münchner Kindl.'
+      },
+      {
+        id: 'muc_4',
+        category: '🥨 München-Spezial',
+        categorySubtitle: 'Wie gut kennt ihr die Weltstadt mit Herz? (Wahr/Falsch, Schätzen & Multiple Choice)',
+        type: 'mc',
+        text: 'Welches Fabelwesen windet sich an der Hausecke des Neuen Rathauses in München in der Nähe der Weinstraße empor?',
+        timeLimit: 20,
+        options: ['Ein Greif', 'Ein Lindwurm', 'Ein Basilisk', 'Ein Einhorn'],
+        correctIndex: 1,
+        explanation: 'Ein Lindwurm! Die kupferne Figur erinnert an eine Münchner Sage, nach der das Wesen die Pest in die Stadt brachte, geht aber wahrscheinlich auf das Wappen der Familie Schönecker zurück.'
+      },
+      {
+        id: 'muc_5',
+        category: '🥨 München-Spezial',
+        categorySubtitle: 'Wie gut kennt ihr die Weltstadt mit Herz? (Wahr/Falsch, Schätzen & Multiple Choice)',
+        type: 'mc',
+        text: 'Wie viele Glocken sind im berühmten Glockenspiel des Neuen Rathauses in München verbaut?',
+        timeLimit: 20,
+        options: ['33 Glocken', '40 Glocken', '43 Glocken', '50 Glocken'],
+        correctIndex: 2,
+        explanation: '43 Glocken! Das historische Glockenspiel im Rathausturm begeistert täglich Besucher mit seinen lebensgroßen Figuren, angetrieben von einem kunstvollen Uhrwerk.'
+      },
+      {
+        id: 'muc_6',
+        category: '🥨 München-Spezial',
+        categorySubtitle: 'Wie gut kennt ihr die Weltstadt mit Herz? (Wahr/Falsch, Schätzen & Multiple Choice)',
+        type: 'mc',
+        text: 'In welchem Jahr meldete der Münchner Erfinder Walter Linderer den ersten aufblasbaren Behälter für Fahrzeuge zum Patent an, der als Vorläufer des heutigen Airbags gilt?',
+        timeLimit: 20,
+        options: ['1947', '1953', '1955', '1951'],
+        correctIndex: 3,
+        explanation: '1951! Während Linderer die Idee 1951 in München patentieren ließ, dauerte es noch bis Anfang der 1980er Jahre, bis die Technik ausgereift war und in einer Mercedes-Benz S-Klasse erstmals optional angeboten wurde.'
+      },
+      {
+        id: 'muc_7',
+        category: '🥨 München-Spezial',
+        categorySubtitle: 'Wie gut kennt ihr die Weltstadt mit Herz? (Wahr/Falsch, Schätzen & Multiple Choice)',
+        type: 'mc',
+        text: 'Welche U-Bahn-Linie nahm 1971 in München als erste den Betrieb auf?',
+        timeLimit: 20,
+        options: ['Die U1', 'Die U2', 'Die U3', 'Die U6'],
+        correctIndex: 3,
+        explanation: 'Die U6! Obwohl die U1 später eigene Strecken bekam, startete der Betrieb 1971 unter dem Schild der Linie U6, da sie einen Teil der alten Trambahnlinie ersetzte.'
+      },
+      {
+        id: 'muc_8',
+        category: '🥨 München-Spezial',
+        categorySubtitle: 'Wie gut kennt ihr die Weltstadt mit Herz? (Wahr/Falsch, Schätzen & Multiple Choice)',
+        type: 'mc',
+        text: 'Welcher heutige Münchner Stadtteil wurde bereits urkundlich erwähnt, bevor München offiziell gegründet wurde?',
+        timeLimit: 20,
+        options: ['Schwabing', 'Giesing', 'Au', 'Bogenhausen'],
+        correctIndex: 1,
+        explanation: 'Giesing! Giesing wurde bereits rund 350 Jahre vor Münchens Stadtgründung erstmals urkundlich genannt.'
       },
 
       // ==========================================
@@ -310,8 +484,8 @@
         category: '🧠 Wer weiß denn sowas? – Das Wissens-Spezial',
         categorySubtitle: 'Unglaubliche Fakten, Filmgeheimnisse & Schätzfragen querbeet!',
         type: 'tf',
-        text: 'Wahr oder falsch: Die furchteinflößenden Laute der Velociraptoren im Film Jurassic Park sind in Wahrheit Tonaufnahmen von fauchenden Krokodilen.',
-        timeLimit: 15,
+        text: 'Die furchteinflößenden Laute der Velociraptoren im Film Jurassic Park sind in Wahrheit Tonaufnahmen von fauchenden Krokodilen.',
+        timeLimit: 20,
         options: ['Wahr', 'Falsch'],
         correctIndex: 1,
         explanation: 'Sounddesigner Gary Rydstrom nutzte unter anderem Aufnahmen von paarenden Riesenschildkröten, um die Kommunikation der Raptoren zu vertonen.'
@@ -321,8 +495,8 @@
         category: '🧠 Wer weiß denn sowas? – Das Wissens-Spezial',
         categorySubtitle: 'Unglaubliche Fakten, Filmgeheimnisse & Schätzfragen querbeet!',
         type: 'tf',
-        text: 'Wahr oder falsch: Das charakteristische, schwere Atmen von Darth Vader in Star Wars entstand dadurch, dass ein Sounddesigner durch einen Tauchregler atmete.',
-        timeLimit: 15,
+        text: 'Das charakteristische, schwere Atmen von Darth Vader in Star Wars entstand dadurch, dass ein Sounddesigner durch einen Tauchregler atmete.',
+        timeLimit: 20,
         options: ['Wahr', 'Falsch'],
         correctIndex: 0,
         explanation: 'Sounddesigner Ben Burtt steckte ein kleines Mikrofon in einen Lungenautomaten (Tauchregler) und nahm sein eigenes Atmen auf.'
@@ -332,8 +506,8 @@
         category: '🧠 Wer weiß denn sowas? – Das Wissens-Spezial',
         categorySubtitle: 'Unglaubliche Fakten, Filmgeheimnisse & Schätzfragen querbeet!',
         type: 'estimate',
-        text: 'Schätzfrage: Wie viele Kilogramm wiegt eine durchschnittliche Wolke?',
-        timeLimit: 25,
+        text: 'Wie viele Kilogramm wiegt eine durchschnittliche Wolke?',
+        timeLimit: 28,
         correctNumber: 500000,
         tolerance: 200000,
         explanation: '500.000 kg (500 Tonnen)! Das entspricht ungefähr dem Gewicht von 100 ausgewachsenen Elefanten.'
@@ -343,8 +517,8 @@
         category: '🧠 Wer weiß denn sowas? – Das Wissens-Spezial',
         categorySubtitle: 'Unglaubliche Fakten, Filmgeheimnisse & Schätzfragen querbeet!',
         type: 'estimate',
-        text: 'Schätzfrage: Wie viele Zentimeter driften Afrika und Südamerika pro Jahr ungefähr auseinander?',
-        timeLimit: 25,
+        text: 'Wie viele Zentimeter driften Afrika und Südamerika pro Jahr ungefähr auseinander?',
+        timeLimit: 28,
         correctNumber: 2.5,
         tolerance: 1.5,
         explanation: '2,5 cm! Durch die Kontinentaldrift entfernen sich die beiden Kontinente jedes Jahr etwa so weit voneinander, wie menschliche Fingernägel wachsen.'
@@ -354,8 +528,8 @@
         category: '🧠 Wer weiß denn sowas? – Das Wissens-Spezial',
         categorySubtitle: 'Unglaubliche Fakten, Filmgeheimnisse & Schätzfragen querbeet!',
         type: 'estimate',
-        text: 'Schätzfrage: Wie viele Grad Celsius beträgt die Temperatur im Erdkern?',
-        timeLimit: 25,
+        text: 'Wie viele Grad Celsius beträgt die Temperatur im Erdkern?',
+        timeLimit: 28,
         correctNumber: 6000,
         tolerance: 1500,
         explanation: '6.000 °C! Damit ist das Innere unserer Erde ungefähr genauso heiß wie die Oberfläche der Sonne.'
@@ -365,8 +539,8 @@
         category: '🧠 Wer weiß denn sowas? – Das Wissens-Spezial',
         categorySubtitle: 'Unglaubliche Fakten, Filmgeheimnisse & Schätzfragen querbeet!',
         type: 'estimate',
-        text: 'Schätzfrage: Wie tief taucht ein Walhai in Metern (gemessen bei einem neuen Rekordtauchgang)?',
-        timeLimit: 25,
+        text: 'Wie tief taucht ein Walhai in Metern (gemessen bei einem neuen Rekordtauchgang)?',
+        timeLimit: 28,
         correctNumber: 2527,
         tolerance: 700,
         explanation: '2.527 Meter! Lange galten Walhaie als reine Oberflächentiere. Ein spezieller Satellitensender an einem sieben Meter langen Jungtier bewies jedoch Tauchgänge von über 2,5 Kilometern Tiefe.'
@@ -376,8 +550,8 @@
         category: '🧠 Wer weiß denn sowas? – Das Wissens-Spezial',
         categorySubtitle: 'Unglaubliche Fakten, Filmgeheimnisse & Schätzfragen querbeet!',
         type: 'estimate',
-        text: 'Schätzfrage: Wie viel US-Dollar bekam Arnold Schwarzenegger für seine Rolle in Terminator 2: Judgment Day statistisch gesehen pro gesprochenem Wort bezahlt?',
-        timeLimit: 25,
+        text: 'Wie viel US-Dollar bekam Arnold Schwarzenegger für seine Rolle in Terminator 2 für den Satz: "Hasta la vista, Baby?"',
+        timeLimit: 28,
         correctNumber: 21429,
         tolerance: 7000,
         explanation: '21.429 US-Dollar! Sein berühmter Satz „Hasta la vista, Baby“ (vier Wörter) kostete die Produktion damit umgerechnet über 85.000 US-Dollar.'
@@ -388,7 +562,7 @@
         categorySubtitle: 'Unglaubliche Fakten, Filmgeheimnisse & Schätzfragen querbeet!',
         type: 'mc',
         text: 'Welcher extreme Überlebenskünstler unter den Organismen überlebt extreme Strahlung, kochendes Wasser und sogar das Vakuum des Weltraums?',
-        timeLimit: 20,
+        timeLimit: 25,
         options: ['Das Bärtierchen', 'Die Kakerlake', 'Der Lungenfisch', 'Der Grönlandhai'],
         correctIndex: 0,
         explanation: 'Das Bärtierchen! Bärtierchen können zudem Jahrzehnte lang vollständige Dehydration überstehen, ohne zu sterben.'
@@ -399,7 +573,7 @@
         categorySubtitle: 'Unglaubliche Fakten, Filmgeheimnisse & Schätzfragen querbeet!',
         type: 'mc',
         text: 'Aus was besteht der berühmte grüne Computercode im Film Matrix in Wahrheit?',
-        timeLimit: 20,
+        timeLimit: 25,
         options: ['Ein simpler Programmierbefehl', 'Ein Rezept für Pizza', 'Ein japanisches Sushi-Rezept', 'Eine mathematische Formel'],
         correctIndex: 2,
         explanation: 'Ein japanisches Sushi-Rezept! Produktionsdesigner Simon Whiteley scannte die Zeichen aus einem japanischen Kochbuch seiner Frau ein und spiegelte sie.'
@@ -409,16 +583,16 @@
         category: '🧠 Wer weiß denn sowas? – Das Wissens-Spezial',
         categorySubtitle: 'Unglaubliche Fakten, Filmgeheimnisse & Schätzfragen querbeet!',
         type: 'mc',
-        text: 'Welches Tier ist 430 Millionen Jahre alt und kann ein Jahr ohne Nahrung überleben?',
-        timeLimit: 20,
+        text: 'Welches Tier hat seit 430 Millionen Jahre jedes Massenaussterben überlebt und kann ein Jahr ohne Nahrung überleben?',
+        timeLimit: 25,
         options: ['Die unsterbliche Qualle', 'Der Skorpion', 'Der Grönlandhai', 'Der Lungenfisch'],
         correctIndex: 1,
         explanation: 'Der Skorpion! Skorpione haben durch ihren extrem verlangsamten Stoffwechsel jedes große Massenaussterben der Erdgeschichte überlebt.'
       }
     ];
 
-    // ==========================================
-    // 2. WEB-AUDIO SOUND ENGINE
+    // Testlauf-Edition: Standardmäßig nur die ersten 3 Fragen (MC, Wahr/Falsch & Schätzfrage) aktivieren
+    const DEFAULT_QUESTIONS = FULL_QUESTIONS.slice(0, 3);
     // ==========================================
     class ChristmasSoundEngine {
       constructor() {
@@ -579,10 +753,10 @@
       const [notification, setNotification] = useState(null);
       const [view, setView] = useState('home');
 
-      // Fragenkatalog aus LocalStorage laden oder Standard-Fragen nutzen
+      // Fragenkatalog aus LocalStorage laden oder Standard-Fragen (3 Testfragen) nutzen
       const [questions, setQuestions] = useState(() => {
         try {
-          const saved = localStorage.getItem('xmas_quiz_custom_questions_v5');
+          const saved = localStorage.getItem('xmas_quiz_custom_questions_test3');
           if (saved) {
             const parsed = JSON.parse(saved);
             if (Array.isArray(parsed) && parsed.length > 0) return parsed;
@@ -1224,7 +1398,7 @@
       const saveCustomQuestions = (updated) => {
         setQuestions(updated);
         try {
-          localStorage.setItem('xmas_quiz_custom_questions_v5', JSON.stringify(updated));
+          localStorage.setItem('xmas_quiz_custom_questions_test3', JSON.stringify(updated));
         } catch (e) {}
         showToast('Fragenkatalog gespeichert!');
       };
@@ -1242,7 +1416,7 @@
             </div>
             <div>
               <h1 className="font-extrabold text-lg sm:text-xl tracking-tight text-amber-100 flex items-center gap-2">
-                XMAS ZWI-Quiz 2026 <span className="text-xs bg-amber-500/20 text-amber-300 border border-amber-400/40 px-2 py-0.5 rounded-full">Live Edition</span>
+                XMAS KAHOOT! <span className="text-xs bg-amber-500/20 text-amber-300 border border-amber-400/40 px-2 py-0.5 rounded-full">Live Edition</span>
               </h1>
             </div>
           </div>
@@ -2260,7 +2434,13 @@
                     onClick={() => saveCustomQuestions(DEFAULT_QUESTIONS)}
                     className="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white border border-white/15"
                   >
-                    Alle 28 Standard-Fragen laden
+                    3 Test-Fragen laden
+                  </button>
+                  <button
+                    onClick={() => saveCustomQuestions(FULL_QUESTIONS)}
+                    className="px-3 py-2 rounded-xl bg-emerald-600/30 hover:bg-emerald-600/50 text-xs font-bold text-emerald-200 border border-emerald-400/40"
+                  >
+                    Alle 42 Fragen aktivieren
                   </button>
                   <button
                     onClick={exportQuestionsJson}
