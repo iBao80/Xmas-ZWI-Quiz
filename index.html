@@ -846,6 +846,26 @@
       const qrCodeImageUrl = useMemo(() => {
         const encoded = encodeURIComponent(fullJoinUrl || window.location.href);
         return `https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=12&color=0f172a&bgcolor=ffffff&ecc=M&data=${encoded}`;
+      }, [fullJoinUrl]);
+
+      // Automatische Erkennung von ?pin=XXXXXX beim Scannen des QR-Codes
+      useEffect(() => {
+        if (typeof window === 'undefined') return;
+        try {
+          const searchParams = new URLSearchParams(window.location.search);
+          let foundPin = searchParams.get('pin');
+          if (!foundPin && window.location.hash) {
+            const hashClean = window.location.hash.replace(/^#\/?/, '');
+            foundPin = new URLSearchParams(hashClean).get('pin');
+          }
+          if (foundPin && /^\d{4,6}$/.test(foundPin.trim())) {
+            setJoinPinInput(foundPin.trim());
+            setAutoDetectedPin(true);
+            setView('player_join');
+          }
+        } catch (e) {}
+      }, []);
+
       // Hilfsfunktion: Raum-Status schlank & verlustfrei an alle Smartphones senden
       const broadcastRoomState = (nextState) => {
         roomStateRef.current = nextState;
