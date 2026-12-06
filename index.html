@@ -846,29 +846,29 @@
       const qrCodeImageUrl = useMemo(() => {
         const encoded = encodeURIComponent(fullJoinUrl || window.location.href);
         return `https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=12&color=0f172a&bgcolor=ffffff&ecc=M&data=${encoded}`;
-      }, [fullJoinUrl]);
-
-      // Prüfen, ob ein Kollege per QR-Code (?pin=123456) auf die Seite gekommen ist
-      useEffect(() => {
-        try {
-          const params = new URLSearchParams(window.location.search);
-          const foundPin = params.get('pin');
-          if (foundPin && /^\d{4,6}$/.test(foundPin.trim())) {
-            setJoinPinInput(foundPin.trim());
-            setAutoDetectedPin(true);
-            setView('player_join');
-          }
-        } catch (e) {}
-      }, []);
-
-      // Hilfsfunktion: Raum-Status an alle verbundenen Smartphones senden
+      // Hilfsfunktion: Raum-Status schlank & verlustfrei an alle Smartphones senden
       const broadcastRoomState = (nextState) => {
         roomStateRef.current = nextState;
         setRoomData({ ...nextState });
+
+        // Schlankes Paket bauen (nur aktuelle Frage statt aller 42 Fragen auf einmal),
+        // damit mobile Browser / WebRTC-DataChannels niemals wegen Paketgröße blockieren!
+        const qIdx = nextState.currentQuestionIndex || 0;
+        const currentQ = nextState.questions?.[qIdx] || null;
+        const lightweightPayload = {
+          pin: nextState.pin,
+          status: nextState.status,
+          currentQuestionIndex: qIdx,
+          totalQuestions: nextState.questions?.length || 0,
+          questionStartTime: nextState.questionStartTime,
+          currentQuestion: currentQ,
+          players: nextState.players || {}
+        };
+
         Object.values(hostConnectionsRef.current).forEach((conn) => {
           if (conn && conn.open) {
             try {
-              conn.send({ type: 'ROOM_UPDATE', room: nextState });
+              conn.send({ type: 'ROOM_UPDATE', room: lightweightPayload });
             } catch (e) {}
           }
         });
@@ -915,7 +915,18 @@
           peer.on('connection', (conn) => {
             conn.on('open', () => {
               if (roomStateRef.current) {
-                try { conn.send({ type: 'ROOM_UPDATE', room: roomStateRef.current }); } catch (e) {}
+                const s = roomStateRef.current;
+                const qIdx = s.currentQuestionIndex || 0;
+                const payload = {
+                  pin: s.pin,
+                  status: s.status,
+                  currentQuestionIndex: qIdx,
+                  totalQuestions: s.questions?.length || 0,
+                  questionStartTime: s.questionStartTime,
+                  currentQuestion: s.questions?.[qIdx] || null,
+                  players: s.players || {}
+                };
+                try { conn.send({ type: 'ROOM_UPDATE', room: payload }); } catch (e) {}
               }
             });
 
@@ -1207,6 +1218,21 @@
             joinedSuccessfully = true;
             sound.playJoin();
             setRoomPin(cleanPin);
+            // Sofort initialen Raum-Status setzen, damit nie ein leerer Bildschirm erscheint
+            setRoomData((prev) => prev || {
+              pin: cleanPin,
+              status: 'lobby',
+              currentQuestionIndex: 0,
+              players: {
+                [myPlayerId]: {
+                  id: myPlayerId,
+                  name: cleanName,
+                  avatar: playerAvatar.emoji,
+                  score: 0,
+                  streak: 0
+                }
+              }
+            });
             conn.send({
               type: 'JOIN',
               playerId: myPlayerId,
@@ -1271,7 +1297,7 @@
           setMySubmittedAnswer(null);
           setEstimateInput('');
           questionStartRef.current = Date.now();
-          const currentQ = roomData.questions?.[roomData.currentQuestionIndex];
+          const currentQ = roomData.currentQuestion || roomData.questions?.[roomData.currentQuestionIndex];
           if (currentQ) setTimeLeft(currentQ.timeLimit || 20);
         }
       }, [roomData?.status, roomData?.currentQuestionIndex]);
@@ -1416,7 +1442,7 @@
             </div>
             <div>
               <h1 className="font-extrabold text-lg sm:text-xl tracking-tight text-amber-100 flex items-center gap-2">
-                XMAS ZWI-Quiz 2026 <span className="text-xs bg-amber-500/20 text-amber-300 border border-amber-400/40 px-2 py-0.5 rounded-full">Live Edition</span>
+                XMAS KAHOOT! <span className="text-xs bg-amber-500/20 text-amber-300 border border-amber-400/40 px-2 py-0.5 rounded-full">Live Edition</span>
               </h1>
             </div>
           </div>
@@ -2048,11 +2074,10 @@
       };
 
       const renderPlayerGame = () => {
-        if (!roomData) return null;
-        const status = roomData.status;
-        const qIndex = roomData.currentQuestionIndex || 0;
-        const currentQ = roomData.questions?.[qIndex];
-        const me = roomData.players?.[myPlayerId] || { name: playerName, avatar: playerAvatar.emoji, score: 0, streak: 0 };
+        const status = roomData?.status || 'lobby';
+        const qIndex = roomData?.currentQuestionIndex || 0;
+        const currentQ = roomData?.currentQuestion || roomData?.questions?.[qIndex];
+        const me = roomData?.players?.[myPlayerId] || { name: playerName, avatar: playerAvatar.emoji, score: 0, streak: 0 };
 
         return (
           <div className="relative z-10 max-w-lg mx-auto px-4 py-6">
@@ -2060,7 +2085,7 @@
               <div className="flex items-center gap-2.5">
                 <span className="text-2xl">{me.avatar}</span>
                 <div>
-                  <div className="font-bold text-white text-sm">{me.name}</div>
+                  <div className="font-bold text-white text-sm">{me.name || 'Spieler'}</div>
                   <div className="text-xs text-emerald-300">PIN: {roomPin}</div>
                 </div>
               </div>
@@ -2075,18 +2100,25 @@
               </div>
             )}
 
-            {status === 'category_intro' && currentQ && (
+            {status === 'category_intro' && (
               <div className="bg-gradient-to-b from-red-950/95 to-emerald-950/95 border-2 border-amber-400 rounded-3xl p-8 text-center shadow-2xl">
                 <div className="text-5xl mb-3 animate-pulse">🎄</div>
                 <div className="text-xs uppercase tracking-widest text-amber-300 font-extrabold mb-2">
                   Neuer Themenblock startet gleich!
                 </div>
                 <h3 className="text-2xl font-black text-white mb-3">
-                  {currentQ.category || 'Nächste Runde'}
+                  {currentQ?.category || 'Nächste Runde'}
                 </h3>
                 <p className="text-emerald-200 text-sm">
                   Schau auf den Hauptbildschirm – gleich erscheint die nächste Frage!
                 </p>
+              </div>
+            )}
+
+            {status === 'question' && !currentQ && (
+              <div className="bg-emerald-950/90 border-2 border-amber-400/50 rounded-3xl p-8 text-center">
+                <div className="text-4xl mb-3 animate-spin">❄️</div>
+                <p className="text-amber-200 font-bold">Lade Frage...</p>
               </div>
             )}
 
