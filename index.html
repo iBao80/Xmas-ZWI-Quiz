@@ -20,7 +20,7 @@
   <!-- Babel für JSX direkt im Browser -->
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 
-  <!-- PeerJS für kostenlose Echtzeit-Verbindung zwischen Host-Laptop & Smartphones (ohne Datenbank-Account!) -->
+  <!-- PeerJS für kostenlose Echtzeit-Verbindung zwischen Host-Laptop & Smartphones -->
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 
   <style>
@@ -56,6 +56,17 @@
     // 1. KONSTANTEN & WEIHNACHTS-AVATARE
     // ==========================================
     const PEER_PREFIX = 'xmas-quiz-2026-pin-';
+    const PEER_CONFIG = {
+      debug: 1,
+      config: {
+        iceServers: [
+          { urls: 'stun:stun.l.google.com:19302' },
+          { urls: 'stun:stun1.l.google.com:19302' },
+          { urls: 'stun:stun2.l.google.com:19302' },
+          { urls: 'stun:global.stun.twilio.com:3478' }
+        ]
+      }
+    };
 
     const AVATARS = [
       { id: 'santa', emoji: '🎅', name: 'Weihnachtsmann' },
@@ -77,9 +88,21 @@
       { bg: 'bg-emerald-600 hover:bg-emerald-500', border: 'border-emerald-800', shape: '■', name: 'Grün' }
     ];
 
+    const CATEGORY_PRESETS = [
+      '🎄 Festliches Weihnachts-Spezial',
+      '🥨 München-Spezial',
+      '🧠 Wer weiß denn sowas? – Das Wissens-Spezial'
+    ];
+
+    // Alle Fragen sauber nach echten Themenblöcken gruppiert (Weihnachten, München, Wer weiß denn sowas?)
     const DEFAULT_QUESTIONS = [
+      // ==========================================
+      // THEMENBLOCK 1: FESTLICHES WEIHNACHTS-SPEZIAL (Q1 - Q10)
+      // ==========================================
       {
         id: 'q1',
+        category: '🎄 Festliches Weihnachts-Spezial',
+        categorySubtitle: 'Rentiere, Traditionen & weihnachtliches Wissen!',
         type: 'mc',
         text: 'Wie heißt das berühmteste Rentier mit der leuchtend roten Nase?',
         timeLimit: 20,
@@ -89,6 +112,8 @@
       },
       {
         id: 'q2',
+        category: '🎄 Festliches Weihnachts-Spezial',
+        categorySubtitle: 'Rentiere, Traditionen & weihnachtliches Wissen!',
         type: 'tf',
         text: 'Wahr oder Falsch: Der moderne rot-weiße Weihnachtsmann wurde ursprünglich von Coca-Cola erfunden.',
         timeLimit: 15,
@@ -98,6 +123,8 @@
       },
       {
         id: 'q3',
+        category: '🎄 Festliches Weihnachts-Spezial',
+        categorySubtitle: 'Rentiere, Traditionen & weihnachtliches Wissen!',
         type: 'estimate',
         text: 'Schätzfrage: In welchem Jahr wurde das berühmte Weihnachtslied „Stille Nacht, heilige Nacht“ zum ersten Mal aufgeführt?',
         timeLimit: 25,
@@ -107,6 +134,8 @@
       },
       {
         id: 'q4',
+        category: '🎄 Festliches Weihnachts-Spezial',
+        categorySubtitle: 'Rentiere, Traditionen & weihnachtliches Wissen!',
         type: 'mc',
         text: 'Wohin fliegt die Familie McCallister im Filmklassiker „Kevin – Allein zu Haus“ (Teil 1) in den Weihnachtsurlaub?',
         timeLimit: 20,
@@ -116,6 +145,8 @@
       },
       {
         id: 'q5',
+        category: '🎄 Festliches Weihnachts-Spezial',
+        categorySubtitle: 'Rentiere, Traditionen & weihnachtliches Wissen!',
         type: 'mc',
         text: 'Welches Land schenkt der Stadt London seit 1947 jedes Jahr den großen Weihnachtsbaum am Trafalgar Square?',
         timeLimit: 20,
@@ -125,6 +156,8 @@
       },
       {
         id: 'q6',
+        category: '🎄 Festliches Weihnachts-Spezial',
+        categorySubtitle: 'Rentiere, Traditionen & weihnachtliches Wissen!',
         type: 'estimate',
         text: 'Schätzfrage: Wie viele Nadeln hat eine durchschnittliche, 2 Meter große Nordmanntanne ungefähr (in Tausend)?',
         timeLimit: 25,
@@ -134,6 +167,8 @@
       },
       {
         id: 'q7',
+        category: '🎄 Festliches Weihnachts-Spezial',
+        categorySubtitle: 'Rentiere, Traditionen & weihnachtliches Wissen!',
         type: 'tf',
         text: 'Wahr oder Falsch: Das Lied „Jingle Bells“ wurde ursprünglich gar nicht für Weihnachten, sondern für Thanksgiving geschrieben.',
         timeLimit: 15,
@@ -143,6 +178,8 @@
       },
       {
         id: 'q8',
+        category: '🎄 Festliches Weihnachts-Spezial',
+        categorySubtitle: 'Rentiere, Traditionen & weihnachtliches Wissen!',
         type: 'mc',
         text: 'Welches Gewürz gehört klassischerweise NICHT in ein traditionelles Nürnberger Lebkuchengewürz?',
         timeLimit: 20,
@@ -152,6 +189,8 @@
       },
       {
         id: 'q9',
+        category: '🎄 Festliches Weihnachts-Spezial',
+        categorySubtitle: 'Rentiere, Traditionen & weihnachtliches Wissen!',
         type: 'mc',
         text: 'Was feiern die Menschen in Japan traditionell am Weihnachtsabend mit einem überraschenden Festmahl?',
         timeLimit: 20,
@@ -161,12 +200,220 @@
       },
       {
         id: 'q10',
+        category: '🎄 Festliches Weihnachts-Spezial',
+        categorySubtitle: 'Rentiere, Traditionen & weihnachtliches Wissen!',
         type: 'estimate',
         text: 'Schätzfrage: Wie viele Schokoladen-Weihnachtsmänner werden jedes Jahr allein in Deutschland produziert (in Millionen)?',
         timeLimit: 25,
         correctNumber: 160,
         tolerance: 60,
         explanation: 'Rund 150 bis 165 Millionen Schoko-Weihnachtsmänner werden jährlich in Deutschland hergestellt!'
+      },
+
+      // ==========================================
+      // THEMENBLOCK 2: MÜNCHEN-SPEZIAL (GEMISCHTE FRAGETYPEN)
+      // ==========================================
+      {
+        id: 'muc_1',
+        category: '🥨 München-Spezial',
+        categorySubtitle: 'Wie gut kennt ihr die Weltstadt mit Herz? (Wahr/Falsch, Schätzen & Multiple Choice)',
+        type: 'tf',
+        text: 'Wahr oder falsch: In München ist es gesetzlich vorgeschrieben, dass kein Gebäude im Stadtgebiet höher als die Türme der Frauenkirche (98,57 Meter) gebaut werden darf.',
+        timeLimit: 18,
+        options: ['Wahr', 'Falsch'],
+        correctIndex: 0,
+        explanation: 'Wahr! Durch den Bürgerentscheid „Initiative Hochhausstop“ von 2004 gilt innerhalb des Mittleren Rings die Höhe der Frauenkirche als Obergrenze.'
+      },
+      {
+        id: 'muc_2',
+        category: '🥨 München-Spezial',
+        categorySubtitle: 'Wie gut kennt ihr die Weltstadt mit Herz? (Wahr/Falsch, Schätzen & Multiple Choice)',
+        type: 'estimate',
+        text: 'Schätzfrage: Wie viele Hektar Fläche umfasst der Englische Garten in München ungefähr (damit größer als der Central Park in New York)?',
+        timeLimit: 25,
+        correctNumber: 375,
+        tolerance: 90,
+        explanation: 'Rund 375 Hektar! Damit gehört der Englische Garten zu den größten innerstädtischen Parkanlagen der Welt.'
+      },
+      {
+        id: 'muc_3',
+        category: '🥨 München-Spezial',
+        categorySubtitle: 'Wie gut kennt ihr die Weltstadt mit Herz? (Wahr/Falsch, Schätzen & Multiple Choice)',
+        type: 'mc',
+        text: 'Welches Tier ist das offizielle Wappentier der Stadt München – das „Münchner Kindl“ hält es zwar nicht auf dem Arm, aber es ziert das große Stadtwappen?',
+        timeLimit: 20,
+        options: ['Ein blauer Panther', 'Ein goldener Löwe', 'Ein weißer Schwan', 'Ein schwarzer Bär'],
+        correctIndex: 1,
+        explanation: 'Der Pfälzer Löwe (goldener Löwe mit roter Krone) steht auf dem großen Münchner Stadtwappen über dem Tor mit dem Münchner Kindl.'
+      },
+
+      // ==========================================
+      // THEMENBLOCK 3: WER WEISS DENN SOWAS? (ALLE 15 FRAGEN VEREINT)
+      // ==========================================
+      {
+        id: 'wwds_1',
+        category: '🧠 Wer weiß denn sowas? – Das Wissens-Spezial',
+        categorySubtitle: 'Unglaubliche Fakten, Filmgeheimnisse & Schätzfragen querbeet!',
+        type: 'tf',
+        text: 'Wahr oder falsch: Haie sind älter als Bäume.',
+        timeLimit: 15,
+        options: ['Wahr', 'Falsch'],
+        correctIndex: 0,
+        explanation: 'Haie existieren bereits seit etwa 400 Millionen Jahren, während die ersten Bäume erst vor rund 350 Millionen Jahren entstanden sind.'
+      },
+      {
+        id: 'wwds_2',
+        category: '🧠 Wer weiß denn sowas? – Das Wissens-Spezial',
+        categorySubtitle: 'Unglaubliche Fakten, Filmgeheimnisse & Schätzfragen querbeet!',
+        type: 'tf',
+        text: 'Wahr oder falsch: Ein Regenbogen ist eigentlich ein runder Kreis, den wir vom Boden aus nur als Bogen sehen.',
+        timeLimit: 15,
+        options: ['Wahr', 'Falsch'],
+        correctIndex: 0,
+        explanation: 'Vom Boden aus verdeckt der Horizont den unteren Teil des Kreises. Aus einem Flugzeug heraus lässt sich ein Regenbogen tatsächlich manchmal als geschlossener Kreis beobachten.'
+      },
+      {
+        id: 'wwds_3',
+        category: '🧠 Wer weiß denn sowas? – Das Wissens-Spezial',
+        categorySubtitle: 'Unglaubliche Fakten, Filmgeheimnisse & Schätzfragen querbeet!',
+        type: 'tf',
+        text: 'Wahr oder falsch: Der Großteil unseres Sauerstoffs auf der Erde stammt von Plankton und Algen – und nicht von Bäumen.',
+        timeLimit: 15,
+        options: ['Wahr', 'Falsch'],
+        correctIndex: 0,
+        explanation: 'Zwischen 50 % und 80 % des Sauerstoffs auf der Erde werden von Plankton und Meeresalgen produziert.'
+      },
+      {
+        id: 'wwds_4',
+        category: '🧠 Wer weiß denn sowas? – Das Wissens-Spezial',
+        categorySubtitle: 'Unglaubliche Fakten, Filmgeheimnisse & Schätzfragen querbeet!',
+        type: 'tf',
+        text: 'Wahr oder falsch: Das Punktemuster auf der Haut eines Walhais ist so individuell wie ein menschlicher Fingerabdruck.',
+        timeLimit: 15,
+        options: ['Wahr', 'Falsch'],
+        correctIndex: 0,
+        explanation: 'Jeder Walhai besitzt eine einzigartige Anordnung von Punkten und Streifen, anhand derer Forscher einzelne Tiere weltweit eindeutig identifizieren können.'
+      },
+      {
+        id: 'wwds_5',
+        category: '🧠 Wer weiß denn sowas? – Das Wissens-Spezial',
+        categorySubtitle: 'Unglaubliche Fakten, Filmgeheimnisse & Schätzfragen querbeet!',
+        type: 'tf',
+        text: 'Wahr oder falsch: Die Snacks, die Robert Downey Jr. als Tony Stark am Laborset von The Avengers gegessen hat, waren keine Requisiten, sondern sein eigenes verstecktes Essen, weil er wirklich hungrig war.',
+        timeLimit: 20,
+        options: ['Wahr', 'Falsch'],
+        correctIndex: 0,
+        explanation: 'Der Schauspieler versteckte überall am Set Snacks. Da die Filmcrew sie nicht alle finden konnte, ließ man ihn schließlich einfach während der Dreharbeiten weitersnacken.'
+      },
+      {
+        id: 'wwds_6',
+        category: '🧠 Wer weiß denn sowas? – Das Wissens-Spezial',
+        categorySubtitle: 'Unglaubliche Fakten, Filmgeheimnisse & Schätzfragen querbeet!',
+        type: 'tf',
+        text: 'Wahr oder falsch: Die furchteinflößenden Laute der Velociraptoren im Film Jurassic Park sind in Wahrheit Tonaufnahmen von fauchenden Krokodilen.',
+        timeLimit: 15,
+        options: ['Wahr', 'Falsch'],
+        correctIndex: 1,
+        explanation: 'Sounddesigner Gary Rydstrom nutzte unter anderem Aufnahmen von paarenden Riesenschildkröten, um die Kommunikation der Raptoren zu vertonen.'
+      },
+      {
+        id: 'wwds_7',
+        category: '🧠 Wer weiß denn sowas? – Das Wissens-Spezial',
+        categorySubtitle: 'Unglaubliche Fakten, Filmgeheimnisse & Schätzfragen querbeet!',
+        type: 'tf',
+        text: 'Wahr oder falsch: Das charakteristische, schwere Atmen von Darth Vader in Star Wars entstand dadurch, dass ein Sounddesigner durch einen Tauchregler atmete.',
+        timeLimit: 15,
+        options: ['Wahr', 'Falsch'],
+        correctIndex: 0,
+        explanation: 'Sounddesigner Ben Burtt steckte ein kleines Mikrofon in einen Lungenautomaten (Tauchregler) und nahm sein eigenes Atmen auf.'
+      },
+      {
+        id: 'wwds_8',
+        category: '🧠 Wer weiß denn sowas? – Das Wissens-Spezial',
+        categorySubtitle: 'Unglaubliche Fakten, Filmgeheimnisse & Schätzfragen querbeet!',
+        type: 'estimate',
+        text: 'Schätzfrage: Wie viele Kilogramm wiegt eine durchschnittliche Wolke?',
+        timeLimit: 25,
+        correctNumber: 500000,
+        tolerance: 200000,
+        explanation: '500.000 kg (500 Tonnen)! Das entspricht ungefähr dem Gewicht von 100 ausgewachsenen Elefanten.'
+      },
+      {
+        id: 'wwds_9',
+        category: '🧠 Wer weiß denn sowas? – Das Wissens-Spezial',
+        categorySubtitle: 'Unglaubliche Fakten, Filmgeheimnisse & Schätzfragen querbeet!',
+        type: 'estimate',
+        text: 'Schätzfrage: Wie viele Zentimeter driften Afrika und Südamerika pro Jahr ungefähr auseinander?',
+        timeLimit: 25,
+        correctNumber: 2.5,
+        tolerance: 1.5,
+        explanation: '2,5 cm! Durch die Kontinentaldrift entfernen sich die beiden Kontinente jedes Jahr etwa so weit voneinander, wie menschliche Fingernägel wachsen.'
+      },
+      {
+        id: 'wwds_10',
+        category: '🧠 Wer weiß denn sowas? – Das Wissens-Spezial',
+        categorySubtitle: 'Unglaubliche Fakten, Filmgeheimnisse & Schätzfragen querbeet!',
+        type: 'estimate',
+        text: 'Schätzfrage: Wie viele Grad Celsius beträgt die Temperatur im Erdkern?',
+        timeLimit: 25,
+        correctNumber: 6000,
+        tolerance: 1500,
+        explanation: '6.000 °C! Damit ist das Innere unserer Erde ungefähr genauso heiß wie die Oberfläche der Sonne.'
+      },
+      {
+        id: 'wwds_11',
+        category: '🧠 Wer weiß denn sowas? – Das Wissens-Spezial',
+        categorySubtitle: 'Unglaubliche Fakten, Filmgeheimnisse & Schätzfragen querbeet!',
+        type: 'estimate',
+        text: 'Schätzfrage: Wie tief taucht ein Walhai in Metern (gemessen bei einem neuen Rekordtauchgang)?',
+        timeLimit: 25,
+        correctNumber: 2527,
+        tolerance: 700,
+        explanation: '2.527 Meter! Lange galten Walhaie als reine Oberflächentiere. Ein spezieller Satellitensender an einem sieben Meter langen Jungtier bewies jedoch Tauchgänge von über 2,5 Kilometern Tiefe.'
+      },
+      {
+        id: 'wwds_12',
+        category: '🧠 Wer weiß denn sowas? – Das Wissens-Spezial',
+        categorySubtitle: 'Unglaubliche Fakten, Filmgeheimnisse & Schätzfragen querbeet!',
+        type: 'estimate',
+        text: 'Schätzfrage: Wie viel US-Dollar bekam Arnold Schwarzenegger für seine Rolle in Terminator 2: Judgment Day statistisch gesehen pro gesprochenem Wort bezahlt?',
+        timeLimit: 25,
+        correctNumber: 21429,
+        tolerance: 7000,
+        explanation: '21.429 US-Dollar! Sein berühmter Satz „Hasta la vista, Baby“ (vier Wörter) kostete die Produktion damit umgerechnet über 85.000 US-Dollar.'
+      },
+      {
+        id: 'wwds_13',
+        category: '🧠 Wer weiß denn sowas? – Das Wissens-Spezial',
+        categorySubtitle: 'Unglaubliche Fakten, Filmgeheimnisse & Schätzfragen querbeet!',
+        type: 'mc',
+        text: 'Welcher extreme Überlebenskünstler unter den Organismen überlebt extreme Strahlung, kochendes Wasser und sogar das Vakuum des Weltraums?',
+        timeLimit: 20,
+        options: ['Das Bärtierchen', 'Die Kakerlake', 'Der Lungenfisch', 'Der Grönlandhai'],
+        correctIndex: 0,
+        explanation: 'Das Bärtierchen! Bärtierchen können zudem Jahrzehnte lang vollständige Dehydration überstehen, ohne zu sterben.'
+      },
+      {
+        id: 'wwds_14',
+        category: '🧠 Wer weiß denn sowas? – Das Wissens-Spezial',
+        categorySubtitle: 'Unglaubliche Fakten, Filmgeheimnisse & Schätzfragen querbeet!',
+        type: 'mc',
+        text: 'Aus was besteht der berühmte grüne Computercode im Film Matrix in Wahrheit?',
+        timeLimit: 20,
+        options: ['Ein simpler Programmierbefehl', 'Ein Rezept für Pizza', 'Ein japanisches Sushi-Rezept', 'Eine mathematische Formel'],
+        correctIndex: 2,
+        explanation: 'Ein japanisches Sushi-Rezept! Produktionsdesigner Simon Whiteley scannte die Zeichen aus einem japanischen Kochbuch seiner Frau ein und spiegelte sie.'
+      },
+      {
+        id: 'wwds_15',
+        category: '🧠 Wer weiß denn sowas? – Das Wissens-Spezial',
+        categorySubtitle: 'Unglaubliche Fakten, Filmgeheimnisse & Schätzfragen querbeet!',
+        type: 'mc',
+        text: 'Welches Tier ist 430 Millionen Jahre alt und kann ein Jahr ohne Nahrung überleben?',
+        timeLimit: 20,
+        options: ['Die unsterbliche Qualle', 'Der Skorpion', 'Der Grönlandhai', 'Der Lungenfisch'],
+        correctIndex: 1,
+        explanation: 'Der Skorpion! Skorpione haben durch ihren extrem verlangsamten Stoffwechsel jedes große Massenaussterben der Erdgeschichte überlebt.'
       }
     ];
 
@@ -335,7 +582,7 @@
       // Fragenkatalog aus LocalStorage laden oder Standard-Fragen nutzen
       const [questions, setQuestions] = useState(() => {
         try {
-          const saved = localStorage.getItem('xmas_quiz_custom_questions_v1');
+          const saved = localStorage.getItem('xmas_quiz_custom_questions_v5');
           if (saved) {
             const parsed = JSON.parse(saved);
             if (Array.isArray(parsed) && parsed.length > 0) return parsed;
@@ -347,7 +594,7 @@
       // Live-Multiplayer State (PeerJS WebRTC Echtzeit-Raum)
       const [roomPin, setRoomPin] = useState('');
       const [roomData, setRoomData] = useState(null);
-      const [peerStatus, setPeerStatus] = useState('idle'); // 'connecting' | 'ready' | 'error'
+      const [peerStatus, setPeerStatus] = useState('idle');
       const [joinPinInput, setJoinPinInput] = useState('');
       const [playerName, setPlayerName] = useState('');
       const [playerAvatar, setPlayerAvatar] = useState(AVATARS[0]);
@@ -374,7 +621,7 @@
       const [newTeamAvatar, setNewTeamAvatar] = useState(AVATARS[0]);
       const [localGameState, setLocalGameState] = useState({
         qIndex: 0,
-        phase: 'question',
+        phase: 'category_intro',
         teamAnswers: {},
         activeTeamId: 't1'
       });
@@ -407,13 +654,19 @@
         showToast(msg);
       };
 
-      // Automatische Erkennung der aktuellen GitHub-Pages URL + ?pin=XXXXXX
+      // Automatische Erkennung der aktuellen URL + ?pin=XXXXXX
       const fullJoinUrl = useMemo(() => {
         if (typeof window === 'undefined') return '';
-        const url = new URL(window.location.href);
-        url.hash = '';
-        if (roomPin) url.searchParams.set('pin', roomPin);
-        return url.toString();
+        try {
+          const url = new URL(window.location.href);
+          url.hash = '';
+          url.search = '';
+          if (roomPin) url.searchParams.set('pin', roomPin);
+          return url.toString();
+        } catch (e) {
+          const base = window.location.href.split('?')[0].split('#')[0];
+          return roomPin ? `${base}?pin=${roomPin}` : base;
+        }
       }, [roomPin]);
 
       const qrCodeImageUrl = useMemo(() => {
@@ -473,7 +726,7 @@
         setView('host_lobby');
 
         try {
-          const peer = new window.Peer(PEER_PREFIX + generatedPin);
+          const peer = new window.Peer(PEER_PREFIX + generatedPin, PEER_CONFIG);
           hostPeerRef.current = peer;
 
           peer.on('open', () => {
@@ -481,11 +734,20 @@
             sound.playJingleBellsMotif();
           });
 
+          peer.on('disconnected', () => {
+            try { peer.reconnect(); } catch (e) {}
+          });
+
           peer.on('connection', (conn) => {
+            conn.on('open', () => {
+              if (roomStateRef.current) {
+                try { conn.send({ type: 'ROOM_UPDATE', room: roomStateRef.current }); } catch (e) {}
+              }
+            });
+
             conn.on('data', (msg) => {
               if (!msg || !roomStateRef.current) return;
 
-              // Spieler tritt der Lobby bei
               if (msg.type === 'JOIN') {
                 hostConnectionsRef.current[msg.playerId] = conn;
                 sound.playJoin();
@@ -506,7 +768,6 @@
                 broadcastRoomState(current);
               }
 
-              // Spieler sendet Antwort
               if (msg.type === 'ANSWER') {
                 const current = { ...roomStateRef.current };
                 const p = current.players[msg.playerId];
@@ -535,7 +796,6 @@
         }
       };
 
-      // Demo-Wichtel (Bot) in die Lobby setzen
       const addDemoBotToLobby = () => {
         if (!roomStateRef.current) return;
         sound.playJoin();
@@ -609,18 +869,37 @@
           showToast('Mindestens 1 Spieler (oder Test-Wichtel) muss in der Lobby sein!');
           return;
         }
-        sound.playClick();
+        sound.playJingleBellsMotif();
+        const firstQ = roomStateRef.current.questions?.[0];
+        const hasIntro = Boolean(firstQ?.category);
         const now = Date.now();
         const next = {
           ...roomStateRef.current,
-          status: 'question',
+          status: hasIntro ? 'category_intro' : 'question',
           currentQuestionIndex: 0,
           questionStartTime: now
         };
-        setTimeLeft(next.questions[0]?.timeLimit || 20);
+        setTimeLeft(firstQ?.timeLimit || 20);
         broadcastRoomState(next);
         setView('host_game');
-        triggerBotAnswers(0);
+        if (!hasIntro) {
+          triggerBotAnswers(0);
+        }
+      };
+
+      const startCurrentQuestionAfterIntro = () => {
+        const current = roomStateRef.current;
+        if (!current) return;
+        sound.playClick();
+        const qIndex = current.currentQuestionIndex || 0;
+        const now = Date.now();
+        setTimeLeft(current.questions?.[qIndex]?.timeLimit || 20);
+        broadcastRoomState({
+          ...current,
+          status: 'question',
+          questionStartTime: now
+        });
+        triggerBotAnswers(qIndex);
       };
 
       const handleHostRevealAnswer = () => {
@@ -680,15 +959,29 @@
           }
         } else if (current.status === 'leaderboard') {
           const nextIdx = qIndex + 1;
+          const prevCat = (current.questions?.[qIndex]?.category || '').trim();
+          const nextCat = (current.questions?.[nextIdx]?.category || '').trim();
+          const isNewCategory = Boolean(nextCat && nextCat !== prevCat);
           const now = Date.now();
+
           setTimeLeft(current.questions[nextIdx]?.timeLimit || 20);
-          broadcastRoomState({
-            ...current,
-            status: 'question',
-            currentQuestionIndex: nextIdx,
-            questionStartTime: now
-          });
-          triggerBotAnswers(nextIdx);
+          if (isNewCategory) {
+            sound.playJingleBellsMotif();
+            broadcastRoomState({
+              ...current,
+              status: 'category_intro',
+              currentQuestionIndex: nextIdx,
+              questionStartTime: now
+            });
+          } else {
+            broadcastRoomState({
+              ...current,
+              status: 'question',
+              currentQuestionIndex: nextIdx,
+              questionStartTime: now
+            });
+            triggerBotAnswers(nextIdx);
+          }
         }
       };
 
@@ -709,16 +1002,35 @@
         }
 
         showToast('Verbinde mit Quiz-Raum...');
-        if (playerPeerRef.current) playerPeerRef.current.destroy();
+        if (playerPeerRef.current) {
+          try { playerPeerRef.current.destroy(); } catch (err) {}
+        }
 
-        const peer = new window.Peer();
+        let joinedSuccessfully = false;
+        let retryCount = 0;
+        const peer = new window.Peer(PEER_CONFIG);
         playerPeerRef.current = peer;
 
-        peer.on('open', () => {
-          const conn = peer.connect(PEER_PREFIX + cleanPin, { reliable: true });
+        const attemptConnectToHost = () => {
+          if (joinedSuccessfully || !peer || peer.destroyed) return;
+          const conn = peer.connect(PEER_PREFIX + cleanPin, {
+            reliable: true,
+            serialization: 'json'
+          });
           playerConnRef.current = conn;
 
+          const timeoutId = setTimeout(() => {
+            if (!joinedSuccessfully && retryCount < 2) {
+              retryCount += 1;
+              attemptConnectToHost();
+            } else if (!joinedSuccessfully) {
+              showToast('Zeitüberschreitung: Bitte prüfe, ob die Lobby auf dem Host-Bildschirm noch offen ist.');
+            }
+          }, 4500);
+
           conn.on('open', () => {
+            clearTimeout(timeoutId);
+            joinedSuccessfully = true;
             sound.playJoin();
             setRoomPin(cleanPin);
             conn.send({
@@ -737,12 +1049,28 @@
           });
 
           conn.on('error', () => {
-            showToast('Verbindung zum Raum fehlgeschlagen.');
+            clearTimeout(timeoutId);
+            if (!joinedSuccessfully && retryCount < 2) {
+              retryCount += 1;
+              setTimeout(attemptConnectToHost, 800);
+            } else if (!joinedSuccessfully) {
+              showToast('Verbindung zum Raum fehlgeschlagen.');
+            }
           });
+        };
+
+        peer.on('open', () => {
+          attemptConnectToHost();
         });
 
-        peer.on('error', () => {
-          showToast('Raum-PIN nicht gefunden! Ist die Lobby auf dem Hauptbildschirm offen?');
+        peer.on('error', (err) => {
+          if (!joinedSuccessfully) {
+            if (err && err.type === 'peer-unavailable') {
+              showToast('Raum-PIN nicht gefunden! Ist die Lobby auf dem Hauptbildschirm geöffnet?');
+            } else {
+              showToast('Netzwerkfehler beim Verbinden. Bitte erneut tippen.');
+            }
+          }
         });
       };
 
@@ -817,10 +1145,11 @@
         }
         sound.playJingleBellsMotif();
         const reset = localTeams.map(t => ({ ...t, score: 0, streak: 0, lastPoints: 0, lastCorrect: false }));
+        const hasIntro = Boolean(questions[0]?.category);
         setLocalTeams(reset);
         setLocalGameState({
           qIndex: 0,
-          phase: 'question',
+          phase: hasIntro ? 'category_intro' : 'question',
           teamAnswers: {},
           activeTeamId: reset[0].id
         });
@@ -876,11 +1205,16 @@
           }
         } else if (localGameState.phase === 'leaderboard') {
           const nextIdx = qIndex + 1;
+          const prevCat = (questions[qIndex]?.category || '').trim();
+          const nextCat = (questions[nextIdx]?.category || '').trim();
+          const isNewCategory = Boolean(nextCat && nextCat !== prevCat);
+
           setTimeLeft(questions[nextIdx]?.timeLimit || 20);
           questionStartRef.current = Date.now();
+          if (isNewCategory) sound.playJingleBellsMotif();
           setLocalGameState({
             qIndex: nextIdx,
-            phase: 'question',
+            phase: isNewCategory ? 'category_intro' : 'question',
             teamAnswers: {},
             activeTeamId: localTeams[0]?.id || 't1'
           });
@@ -890,7 +1224,7 @@
       const saveCustomQuestions = (updated) => {
         setQuestions(updated);
         try {
-          localStorage.setItem('xmas_quiz_custom_questions_v1', JSON.stringify(updated));
+          localStorage.setItem('xmas_quiz_custom_questions_v5', JSON.stringify(updated));
         } catch (e) {}
         showToast('Fragenkatalog gespeichert!');
       };
@@ -908,7 +1242,7 @@
             </div>
             <div>
               <h1 className="font-extrabold text-lg sm:text-xl tracking-tight text-amber-100 flex items-center gap-2">
-                XMAS-ZWI-Quiz 2026  <span className="text-xs bg-amber-500/20 text-amber-300 border border-amber-400/40 px-2 py-0.5 rounded-full">Live Edition</span>
+                XMAS ZWI-Quiz 2026 <span className="text-xs bg-amber-500/20 text-amber-300 border border-amber-400/40 px-2 py-0.5 rounded-full">Live Edition</span>
               </h1>
             </div>
           </div>
@@ -1039,7 +1373,7 @@
         <div className="relative z-10 max-w-6xl mx-auto px-4 py-8 sm:py-12">
           <div className="text-center mb-10">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-200 text-sm font-medium mb-4">
-              ✨ Festliches Live-Quiz mit QR-Code & Geschwindigkeits-Bonus
+              ✨ Festliches Live-Quiz mit QR-Code, Themenblöcken & Speed-Bonus
             </div>
             <h2 className="text-4xl sm:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-200 mb-4">
               Weihnachts-Quiz Show
@@ -1114,7 +1448,7 @@
                 </p>
                 <div className="bg-black/30 rounded-2xl p-4 border border-white/10 space-y-2 text-sm text-red-100 mb-6">
                   <div>✅ Automatischer QR-Code für alle Handys</div>
-                  <div>✅ Echtzeit-Synchronisation ohne Anmeldung</div>
+                  <div>✅ Themenblock-Ankündigungen wie im TV</div>
                   <div>✅ Bis zu 1.000 Punkte + Speed-Bonus</div>
                 </div>
               </div>
@@ -1151,9 +1485,9 @@
                   <span className="px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-bold uppercase">
                     ✏️ {questions.length} Fragen aktiv
                   </span>
-                  <h3 className="text-xl font-extrabold text-white mt-2 mb-2">Fragen-Editor</h3>
+                  <h3 className="text-xl font-extrabold text-white mt-2 mb-2">Fragen- & Themenblock-Editor</h3>
                   <p className="text-amber-100/80 text-sm mb-4">
-                    Passe die Weihnachtsfragen an oder ergänze eigene Team-Insider!
+                    Bearbeite deine Fragen, Antworten & Themenblöcke (München, Rentiere, Wer weiß denn sowas?)!
                   </p>
                 </div>
                 <button
@@ -1193,10 +1527,10 @@
                       onClick={() => setQrZoomModal(true)}
                       className="px-3 py-1.5 rounded-xl bg-amber-400/20 text-amber-200 text-xs font-bold border border-amber-400/40"
                     >
-                      🔍 Vollbild für Beamer
+                      🔍 Vollbild-QR
                     </button>
                     <button
-                      onClick={() => copyToClipboard(fullJoinUrl)}
+                      onClick={() => copyToClipboard(fullJoinUrl, 'Direkt-Beitritts-Link kopiert!')}
                       className="px-3 py-1.5 rounded-xl bg-white/10 text-white text-xs font-bold border border-white/15"
                     >
                       📋 Link kopieren
@@ -1204,20 +1538,24 @@
                   </div>
                 </div>
 
-                {/* Raum-PIN & Steuerung */}
+                {/* PIN & Lobby Status */}
                 <div className="lg:col-span-7 space-y-5 text-center lg:text-left">
                   <div>
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs font-bold mb-2">
-                      {peerStatus === 'ready' ? '🟢 Live-Raum bereit für Smartphones' : '⏳ Verbinde Live-Server...'}
-                    </div>
+                    <span className={`inline-block px-3 py-1 rounded-full text-xs font-bold mb-2 ${
+                      peerStatus === 'ready' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'bg-amber-500/20 text-amber-300'
+                    }`}>
+                      {peerStatus === 'ready' ? '🟢 Live-Raum bereit für Smartphones' : '⏳ Verbinde Live-Raum...'}
+                    </span>
                     <h2 className="text-2xl sm:text-3xl font-black text-white">
-                      Scanne den QR-Code zum Mitspielen!
+                      QR-Code scannen & ohne PIN-Eingabe mitspielen!
                     </h2>
                   </div>
 
                   <div className="flex flex-col sm:flex-row items-center gap-4">
                     <div className="w-full sm:w-auto flex-1 bg-black/55 border-4 border-amber-400 rounded-3xl px-6 py-4 text-center">
-                      <div className="text-xs uppercase tracking-widest text-amber-200/80 font-bold">SPIEL-PIN:</div>
+                      <div className="text-xs uppercase tracking-widest text-amber-200/80 font-bold">
+                        SPIEL-PIN:
+                      </div>
                       <div className="font-mono text-5xl sm:text-6xl font-black tracking-widest text-amber-300">
                         {roomPin}
                       </div>
@@ -1226,33 +1564,29 @@
                     <div className="flex sm:flex-col gap-2 w-full sm:w-auto">
                       <button
                         onClick={addDemoBotToLobby}
-                        className="flex-1 px-4 py-3 rounded-xl bg-amber-500/25 hover:bg-amber-500/35 text-amber-200 text-xs sm:text-sm font-bold border border-amber-400/40"
+                        className="px-4 py-2.5 rounded-xl bg-amber-500/25 hover:bg-amber-500/35 text-amber-200 text-xs sm:text-sm font-bold border border-amber-400/40"
                       >
                         + Test-Wichtel (Bot)
                       </button>
                       <button
                         onClick={() => sound.playJingleBellsMotif()}
-                        className="px-4 py-2.5 rounded-xl bg-emerald-600/30 hover:bg-emerald-600/50 text-emerald-200 text-xs font-bold border border-emerald-400/30"
+                        className="px-4 py-2 rounded-xl bg-emerald-600/30 hover:bg-emerald-600/50 text-emerald-200 text-xs font-bold border border-emerald-400/30"
                       >
                         🔔 Jingle abspielen
                       </button>
                     </div>
                   </div>
-
-                  <div className="bg-black/30 border border-white/10 rounded-2xl p-3 text-xs text-emerald-200 break-all font-mono">
-                    Direkt-Link: {fullJoinUrl}
-                  </div>
                 </div>
               </div>
 
-              {/* Beigetretene Spieler */}
+              {/* Spieler-Liste */}
               <div className="mb-8">
                 <div className="text-center text-lg font-bold text-emerald-200 mb-4">
-                  Beigetretene Spieler in der Lobby ({playersList.length})
+                  👥 Beigetretene Spieler in der Lobby ({playersList.length})
                 </div>
                 {playersList.length === 0 ? (
-                  <div className="py-8 px-4 rounded-2xl bg-black/25 border border-dashed border-white/20 text-center text-white/70">
-                    Warte auf Kollegen per QR-Scan...
+                  <div className="py-10 px-4 rounded-2xl bg-black/25 border border-dashed border-white/20 text-center text-white/70">
+                    Scanne jetzt den QR-Code mit dem Smartphone oder klicke auf <strong>„+ Test-Wichtel (Bot)“</strong>!
                   </div>
                 ) : (
                   <div className="flex flex-wrap items-center justify-center gap-3">
@@ -1280,7 +1614,55 @@
       };
 
       // ==========================================
-      // RENDER: HOST GAME & SPIELER SCREEN
+      // RENDER: THEMENBLOCK-ANKÜNDIGUNG (TV-INTRO)
+      // ==========================================
+      const renderCategoryIntroCard = (question, qIndex, totalQ, allQuestions, onStartBlock) => {
+        const blockTitle = question?.category || 'Neue Quiz-Runde';
+        const blockSubtitle = question?.categorySubtitle || 'Macht euch bereit für den nächsten Themenblock!';
+        const distinctBlocks = [];
+        (allQuestions || []).forEach(q => {
+          const c = (q.category || '').trim();
+          if (c && !distinctBlocks.includes(c)) distinctBlocks.push(c);
+        });
+        const blockNumber = Math.max(1, distinctBlocks.indexOf(blockTitle.trim()) + 1);
+        const questionsInThisBlock = (allQuestions || []).filter(
+          q => (q.category || '').trim() === blockTitle.trim()
+        ).length;
+
+        return (
+          <div className="relative z-10 max-w-4xl mx-auto px-4 py-8 sm:py-12 text-center">
+            <div className="bg-gradient-to-b from-red-950/95 via-emerald-950/95 to-slate-950/95 border-4 border-amber-400 rounded-3xl p-8 sm:p-14 shadow-2xl">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-300 text-xs sm:text-sm font-extrabold uppercase tracking-widest mb-6">
+                🎄 Themenblock {blockNumber} von {Math.max(1, distinctBlocks.length)} • {questionsInThisBlock} Fragen
+              </div>
+
+              <h2 className="text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-300 to-amber-200 leading-tight mb-4">
+                {blockTitle}
+              </h2>
+
+              <p className="text-emerald-100/90 text-lg sm:text-xl max-w-2xl mx-auto mb-8 font-medium">
+                {blockSubtitle}
+              </p>
+
+              <div className="inline-block bg-black/40 border border-white/15 rounded-2xl px-6 py-3 mb-8 text-sm text-amber-200">
+                Weiter geht es mit <strong>Frage {qIndex + 1}</strong> von {totalQ}
+              </div>
+
+              <div>
+                <button
+                  onClick={onStartBlock}
+                  className="px-10 py-4 rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-red-950 font-black text-xl shadow-2xl shadow-amber-500/30 transition-transform hover:scale-105"
+                >
+                  ▶ Themenblock starten!
+                </button>
+              </div>
+            </div>
+          </div>
+        );
+      };
+
+      // ==========================================
+      // RENDER: RANGLISTE & SIEGERPODEST
       // ==========================================
       const renderLeaderboard = (sortedPlayers, currentRound, totalRounds, onNext) => (
         <div className="relative z-10 max-w-3xl mx-auto px-4 py-8">
@@ -1367,6 +1749,9 @@
         );
       };
 
+      // ==========================================
+      // RENDER: HOST GAME & SPIELER SCREEN
+      // ==========================================
       const renderHostGame = () => {
         if (!roomData) return null;
         const status = roomData.status;
@@ -1378,19 +1763,31 @@
 
         if (status === 'podium') return renderPodium(getSortedPlayers(playersList));
         if (status === 'leaderboard') return renderLeaderboard(getSortedPlayers(playersList), qIndex + 1, totalQ, handleHostNextStep);
+        if (status === 'category_intro') {
+          return renderCategoryIntroCard(currentQ, qIndex, totalQ, roomData.questions, startCurrentQuestionAfterIntro);
+        }
         if (!currentQ) return null;
 
         return (
           <div className="relative z-10 max-w-6xl mx-auto px-4 py-6">
             <div className="flex flex-wrap items-center justify-between gap-4 mb-6 bg-black/40 border border-white/15 rounded-2xl p-4">
-              <span className="px-3.5 py-1.5 rounded-xl bg-amber-500 text-red-950 font-black text-sm">
-                Frage {qIndex + 1} / {totalQ}
-              </span>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="px-3.5 py-1.5 rounded-xl bg-amber-500 text-red-950 font-black text-sm">
+                  Frage {qIndex + 1} / {totalQ}
+                </span>
+                {currentQ.category && (
+                  <span className="px-3 py-1 rounded-xl bg-emerald-900/90 border border-emerald-400/40 text-emerald-200 text-xs sm:text-sm font-bold">
+                    {currentQ.category}
+                  </span>
+                )}
+              </div>
+
               {status === 'question' && (
                 <div className="px-5 py-2 rounded-2xl font-mono text-3xl font-black bg-emerald-950 text-amber-300 border border-amber-400/50">
                   ⏱ {timeLeft}s
                 </div>
               )}
+
               <div className="flex items-center gap-4">
                 <div className="text-right">
                   <div className="text-xs text-white/60 uppercase font-bold">Antworten</div>
@@ -1443,11 +1840,25 @@
             {currentQ.type === 'estimate' && (
               <div className="bg-emerald-950/90 border-2 border-amber-400/50 rounded-3xl p-8 text-center mb-6">
                 {status === 'question' ? (
-                  <h3 className="text-2xl font-extrabold text-amber-300">🔢 Tippt eure Schätzung jetzt auf dem Handy ein!</h3>
+                  <div>
+                    <h3 className="text-2xl font-extrabold text-amber-300 mb-1">🔢 Tippt eure Schätzung jetzt auf dem Handy ein!</h3>
+                    <p className="text-emerald-200 text-sm">Toleranzbereich für volle/teilweise Punkte: ±{currentQ.tolerance}</p>
+                  </div>
                 ) : (
                   <div>
                     <div className="text-xs uppercase text-amber-300 font-bold">Exakte Lösung:</div>
-                    <div className="text-5xl font-black text-white mb-4">{currentQ.correctNumber}</div>
+                    <div className="text-5xl font-black text-white mb-5">{currentQ.correctNumber}</div>
+                    <div className="flex flex-wrap justify-center gap-3">
+                      {playersList
+                        .filter(p => p.lastAnsweredQ === qIndex)
+                        .map(p => (
+                          <div key={p.id} className="px-4 py-2 rounded-xl bg-black/40 border border-white/15 text-sm">
+                            <span>{p.avatar}</span> <strong>{p.name}:</strong>{' '}
+                            <span className="text-amber-300 font-mono font-bold">{p.lastAnswer}</span>{' '}
+                            <span className="text-emerald-400 font-bold">(+{p.lastPoints} Pkt.)</span>
+                          </div>
+                        ))}
+                    </div>
                   </div>
                 )}
               </div>
@@ -1487,6 +1898,21 @@
                 <div className="text-6xl mb-4 animate-bounce">{me.avatar}</div>
                 <h3 className="text-2xl font-black text-white mb-2">Du bist drin, {me.name}!</h3>
                 <p className="text-emerald-200 text-sm">Sobald das Quiz auf dem Hauptbildschirm startet, erscheinen hier deine Buttons!</p>
+              </div>
+            )}
+
+            {status === 'category_intro' && currentQ && (
+              <div className="bg-gradient-to-b from-red-950/95 to-emerald-950/95 border-2 border-amber-400 rounded-3xl p-8 text-center shadow-2xl">
+                <div className="text-5xl mb-3 animate-pulse">🎄</div>
+                <div className="text-xs uppercase tracking-widest text-amber-300 font-extrabold mb-2">
+                  Neuer Themenblock startet gleich!
+                </div>
+                <h3 className="text-2xl font-black text-white mb-3">
+                  {currentQ.category || 'Nächste Runde'}
+                </h3>
+                <p className="text-emerald-200 text-sm">
+                  Schau auf den Hauptbildschirm – gleich erscheint die nächste Frage!
+                </p>
               </div>
             )}
 
@@ -1584,6 +2010,15 @@
               }}
               className="flex flex-col sm:flex-row gap-3 mb-6"
             >
+              <select
+                value={newTeamAvatar.id}
+                onChange={(e) => setNewTeamAvatar(AVATARS.find(a => a.id === e.target.value) || AVATARS[0])}
+                className="px-3 py-2.5 rounded-xl bg-emerald-900 text-white font-bold border border-white/20 text-lg"
+              >
+                {AVATARS.map(av => (
+                  <option key={av.id} value={av.id}>{av.emoji} {av.name}</option>
+                ))}
+              </select>
               <input
                 type="text"
                 value={newTeamName}
@@ -1613,12 +2048,27 @@
         const currentQ = questions[qIndex];
         if (phase === 'podium') return renderPodium(getSortedPlayers(localTeams));
         if (phase === 'leaderboard') return renderLeaderboard(getSortedPlayers(localTeams), qIndex + 1, questions.length, nextLocalStep);
+        if (phase === 'category_intro') {
+          return renderCategoryIntroCard(currentQ, qIndex, questions.length, questions, () => {
+            sound.playClick();
+            setTimeLeft(currentQ?.timeLimit || 20);
+            questionStartRef.current = Date.now();
+            setLocalGameState(prev => ({ ...prev, phase: 'question' }));
+          });
+        }
         if (!currentQ) return null;
 
         return (
           <div className="relative z-10 max-w-6xl mx-auto px-4 py-6">
-            <div className="flex items-center justify-between mb-5 bg-black/40 rounded-2xl p-4">
-              <span className="px-3.5 py-1.5 rounded-xl bg-amber-500 text-red-950 font-black text-sm">Frage {qIndex + 1} / {questions.length}</span>
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-5 bg-black/40 rounded-2xl p-4">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="px-3.5 py-1.5 rounded-xl bg-amber-500 text-red-950 font-black text-sm">Frage {qIndex + 1} / {questions.length}</span>
+                {currentQ.category && (
+                  <span className="px-3 py-1 rounded-xl bg-emerald-900/90 border border-emerald-400/40 text-emerald-200 text-xs font-bold">
+                    {currentQ.category}
+                  </span>
+                )}
+              </div>
               {phase === 'question' ? (
                 <button onClick={revealLocalQuestion} className="px-5 py-2.5 rounded-xl bg-amber-500 text-red-950 font-black text-sm">Auflösen</button>
               ) : (
@@ -1647,20 +2097,75 @@
             </div>
 
             {(currentQ.type === 'mc' || currentQ.type === 'tf') && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
                 {currentQ.options.map((opt, idx) => {
                   const color = currentQ.type === 'tf' ? (idx === 0 ? KAHOOT_COLORS[1] : KAHOOT_COLORS[0]) : KAHOOT_COLORS[idx % 4];
+                  const isCorrect = Number(currentQ.correctIndex) === idx;
                   return (
                     <button
                       key={idx}
                       disabled={phase !== 'question'}
                       onClick={() => recordLocalTeamAnswer(activeTeamId, idx)}
-                      className={`rounded-2xl p-6 border-b-8 flex items-center justify-between text-white ${color.bg} ${color.border}`}
+                      className={`rounded-2xl p-6 border-b-8 flex items-center justify-between text-white ${color.bg} ${color.border} ${
+                        phase === 'reveal' && !isCorrect ? 'opacity-35' : ''
+                      } ${phase === 'reveal' && isCorrect ? 'ring-4 ring-amber-300' : ''}`}
                     >
                       <span className="text-xl font-extrabold">{color.shape} {opt}</span>
+                      {phase === 'reveal' && isCorrect && <span className="text-2xl font-black">✓</span>}
                     </button>
                   );
                 })}
+              </div>
+            )}
+
+            {currentQ.type === 'estimate' && (
+              <div className="bg-emerald-950/90 border-2 border-amber-400/50 rounded-3xl p-6 text-center mb-6">
+                {phase === 'question' ? (
+                  <div className="max-w-md mx-auto space-y-3">
+                    <p className="text-amber-200 font-bold text-sm">
+                      Schätzung für {localTeams.find(t => t.id === activeTeamId)?.name}:
+                    </p>
+                    <div className="flex gap-2">
+                      <input
+                        type="number"
+                        step="any"
+                        value={estimateInput}
+                        onChange={(e) => setEstimateInput(e.target.value)}
+                        placeholder="Schätzwert..."
+                        className="flex-1 px-4 py-3 rounded-xl bg-black/50 border border-amber-400 text-white font-mono text-xl font-bold text-center"
+                      />
+                      <button
+                        onClick={() => {
+                          if (estimateInput.trim() !== '') {
+                            recordLocalTeamAnswer(activeTeamId, estimateInput.trim());
+                            setEstimateInput('');
+                          }
+                        }}
+                        className="px-6 py-3 rounded-xl bg-amber-400 text-red-950 font-black"
+                      >
+                        Speichern
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <div>
+                    <div className="text-sm text-amber-300 font-bold uppercase">Richtige Antwort:</div>
+                    <div className="text-5xl font-black text-white mb-4">{currentQ.correctNumber}</div>
+                    <div className="flex flex-wrap justify-center gap-3">
+                      {localTeams.map(t => (
+                        <div key={t.id} className="px-4 py-2 rounded-xl bg-black/40 border border-white/10 text-sm">
+                          {t.avatar} <strong>{t.name}:</strong> {teamAnswers[t.id]?.answer ?? '–'} (+{t.lastPoints} Pkt.)
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {phase === 'reveal' && currentQ.explanation && (
+              <div className="bg-amber-500/20 border-2 border-amber-400/50 rounded-2xl p-4 text-center text-amber-100 font-medium">
+                💡 {currentQ.explanation}
               </div>
             )}
           </div>
@@ -1682,12 +2187,15 @@
           setQuestions(updated);
         };
 
-        const addNewQuestion = (type) => {
+        const addNewQuestion = (type, presetCategory = '') => {
           sound.playClick();
+          const lastCategory = presetCategory || questions[questions.length - 1]?.category || '🥨 München-Spezial';
           const newQ = {
             id: `q_${Date.now()}`,
+            category: lastCategory,
+            categorySubtitle: 'Neuer Themenblock – macht euch bereit!',
             type,
-            text: type === 'estimate' ? 'Neue Schätzfrage: Wie viele...?' : 'Neue Weihnachtsfrage hier eingeben...',
+            text: type === 'estimate' ? 'Neue Schätzfrage: Wie viele...?' : 'Neue Frage hier eingeben...',
             timeLimit: 20,
             options: type === 'tf' ? ['Wahr', 'Falsch'] : ['Antwort A', 'Antwort B', 'Antwort C', 'Antwort D'],
             correctIndex: 0,
@@ -1742,9 +2250,9 @@
             <div className="bg-slate-950/95 border-2 border-amber-400/50 rounded-3xl p-6 sm:p-8 shadow-2xl">
               <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-white/15">
                 <div>
-                  <h2 className="text-2xl sm:text-3xl font-black text-white">✏️ Fragen- & Antworten-Editor ({questions.length})</h2>
+                  <h2 className="text-2xl sm:text-3xl font-black text-white">✏️ Fragen- & Themenblock-Editor ({questions.length})</h2>
                   <p className="text-sm text-emerald-300 mt-1">
-                    Klicke bei Multiple Choice / Wahr-Falsch einfach den Kreis neben der richtigen Antwort an!
+                    Immer wenn eine Frage einen neuen Themenblock-Namen hat, blendet das Quiz automatisch eine große Runden-Ankündigung ein!
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
@@ -1752,7 +2260,7 @@
                     onClick={() => saveCustomQuestions(DEFAULT_QUESTIONS)}
                     className="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white border border-white/15"
                   >
-                    Standard-Set (10 Fragen)
+                    Alle 28 Standard-Fragen laden
                   </button>
                   <button
                     onClick={exportQuestionsJson}
@@ -1776,7 +2284,7 @@
               <div className="space-y-6 mb-8">
                 {questions.map((q, idx) => (
                   <div key={q.id || idx} className="bg-white/5 border border-white/15 rounded-2xl p-5 space-y-4">
-                    {/* Kopfzeile der Frage: Nummer, Typ, Zeitlimit, Sortieren & Löschen */}
+                    {/* Kopfzeile der Frage */}
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="px-3 py-1 rounded-lg bg-amber-500 text-red-950 font-black text-xs">
@@ -1840,19 +2348,49 @@
                         >
                           ↓
                         </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            if (questions.length <= 1) {
-                              showToast('Mindestens 1 Frage muss im Quiz bleiben!');
-                              return;
-                            }
-                            saveCustomQuestions(questions.filter((_, i) => i !== idx));
-                          }}
-                          className="px-2.5 py-1 rounded-lg bg-red-500/20 hover:bg-red-500/40 text-xs text-red-300 font-bold ml-1"
-                        >
-                          🗑 Löschen
-                        </button>
+                        {questions.length > 1 && (
+                          <button
+                            type="button"
+                            onClick={() => saveCustomQuestions(questions.filter((_, i) => i !== idx))}
+                            className="px-2.5 py-1 rounded-lg bg-red-500/20 hover:bg-red-500/40 text-red-300 text-xs font-bold ml-1"
+                          >
+                            Löschen
+                          </button>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Themenblock / Kategorie Zuordnung */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-emerald-950/50 p-3 rounded-xl border border-emerald-400/25">
+                      <div>
+                        <label className="block text-[11px] text-emerald-300 font-bold uppercase mb-1">
+                          🎬 Themenblock-Ankündigung (Kategorie):
+                        </label>
+                        <input
+                          type="text"
+                          list={`cat_presets_${idx}`}
+                          value={q.category || ''}
+                          onChange={(e) => updateQuestionField(idx, 'category', e.target.value)}
+                          placeholder="z.B. 🥨 München-Spezial oder 🦌 Rentiere..."
+                          className="w-full px-3 py-1.5 rounded-lg bg-black/50 border border-white/20 text-amber-200 text-xs font-bold focus:outline-none focus:border-amber-400"
+                        />
+                        <datalist id={`cat_presets_${idx}`}>
+                          {CATEGORY_PRESETS.map((preset) => (
+                            <option key={preset} value={preset} />
+                          ))}
+                        </datalist>
+                      </div>
+                      <div>
+                        <label className="block text-[11px] text-white/60 font-bold uppercase mb-1">
+                          Untertitel auf der Ankündigungs-Karte:
+                        </label>
+                        <input
+                          type="text"
+                          value={q.categorySubtitle || ''}
+                          onChange={(e) => updateQuestionField(idx, 'categorySubtitle', e.target.value)}
+                          placeholder="Kurzer Hinweis für die Spieler..."
+                          className="w-full px-3 py-1.5 rounded-lg bg-black/50 border border-white/20 text-white text-xs focus:outline-none focus:border-amber-400"
+                        />
                       </div>
                     </div>
 
